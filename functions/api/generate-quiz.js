@@ -40,11 +40,46 @@ async function verifyTeacher(env, token) {
   } catch { return false; }
 }
 function extractJson(text) {
-  const clean = String(text || '').replace(/^\uFEFF/, '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+  const clean = String(text || '').replace(/^\\uFEFF/, '').replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, '').trim();
   const start = clean.indexOf('{');
   const end = clean.lastIndexOf('}');
   if (start < 0 || end <= start) throw new Error('AI က ဖတ်ရှုရလဒ်ကို JSON အဖြစ် မပေးနိုင်ပါ။ ထပ်စမ်းပါ။');
-  return JSON.parse(clean.slice(start, end + 1));
+  const source = clean.slice(start, end + 1);
+  let repaired = '';
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < source.length; i++) {
+    const ch = source[i];
+    const code = source.charCodeAt(i);
+    if (inString) {
+      if (escaped) { repaired += ch; escaped = false; }
+      else if (ch === '\\\\') { repaired += ch; escaped = true; }
+      else if (ch === '"') { repaired += ch; inString = false; }
+      else if (code < 0x20) {
+        if (ch === '\\n') repaired += '\\\\n';
+        else if (ch === '\\r') repaired += '\\\\r';
+        else if (ch === '\\t') repaired += '\\\\t';
+        else repaired += '\\\\u' + code.toString(16).padStart(4, '0');
+      } else repaired += ch;
+    } else { repaired += ch; if (ch === '"') inString = true; }
+  }
+  // Remove trailing commas outside strings before parsing model output.
+  let normalized = ''; inString = false; escaped = false;
+  for (let i = 0; i < repaired.length; i++) {
+    const ch = repaired[i];
+    if (inString) {
+      normalized += ch;
+      if (escaped) escaped = false;
+      else if (ch === '\\\\') escaped = true;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') { inString = true; normalized += ch; continue; }
+    if (ch === ',') { let j = i + 1; while (j < repaired.length && /\\s/.test(repaired[j])) j++; if (repaired[j] === '}' || repaired[j] === ']') continue; }
+    normalized += ch;
+  }
+  try { return JSON.parse(normalized); }
+  catch { throw new Error('AI ပြန်ပေးတဲ့ JSON ပုံစံ မမှန်ပါ။ ထပ်မံဖန်တီးပါ။'); }
 }
 function cleanQuestions(raw, requestedCount) {
   if (!Array.isArray(raw)) return [];
