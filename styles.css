@@ -217,3 +217,234 @@ button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}butt
     backdrop-filter: none;
   }
 }
+
+
+/* AI Studio visual language — visual-only matching for existing workspaces */
+.liquid-subscription,
+.liquid-teaching {
+  color: #242944;
+}
+.liquid-subscription > div:first-child,
+.liquid-teaching > div:first-child {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.86) !important;
+  border-radius: 26px !important;
+  color: #242944 !important;
+  background:
+    radial-gradient(ellipse at 92% 8%,rgba(163,142,255,.20),transparent 34%),
+    radial-gradient(ellipse at 4% 95%,rgba(107,197,244,.17),transparent 36%),
+    linear-gradient(145deg,rgba(255,255,255,.94),rgba(245,247,255,.78)) !important;
+  box-shadow: 0 28px 70px -36px rgba(70,75,156,.32),inset 0 1px 0 rgba(255,255,255,.98) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+}
+.liquid-subscription > div:first-child .text-white,
+.liquid-subscription > div:first-child .text-indigo-100,
+.liquid-subscription > div:first-child .text-indigo-200,
+.liquid-teaching > div:first-child .text-white,
+.liquid-teaching > div:first-child .text-indigo-100,
+.liquid-teaching > div:first-child .text-indigo-200 {
+  color: #555a7b !important;
+}
+.liquid-subscription > div:first-child .text-indigo-200,
+.liquid-teaching > div:first-child .text-indigo-200 {
+  color: #8068dc !important;
+}
+.liquid-subscription > div:first-child > div:last-child {
+  border: 1px solid rgba(184,177,235,.32) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg,rgba(244,242,255,.92),rgba(236,245,255,.78)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.96);
+}
+.liquid-teaching > div:first-child > div:last-child > div {
+  border: 1px solid rgba(174,166,232,.42) !important;
+  border-radius: 16px !important;
+  background: rgba(255,255,255,.72) !important;
+  color: #33375a !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.96);
+}
+.liquid-teaching > div:first-child > div:last-child p:first-child {
+  color: #33375a !important;
+}
+.liquid-teaching > div:nth-child(2) {
+  border: 1px solid rgba(255,255,255,.92) !important;
+  border-radius: 22px !important;
+  padding: 7px !important;
+  background: rgba(255,255,255,.82) !important;
+  box-shadow: 0 18px 42px -28px rgba(64,72,148,.30),inset 0 1px 0 #fff !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+}
+.liquid-teaching > div:nth-child(2) button {
+  min-height: 56px;
+  border-radius: 16px !important;
+}
+.liquid-teaching > div:nth-child(2) button[class*="bg-indigo-600"] {
+  background: linear-gradient(105deg,#5367eb 0%,#8069ed 52%,#4eabe7 100%) !important;
+  box-shadow: 0 12px 26px -15px rgba(74,83,206,.62),inset 0 1px 0 rgba(255,255,255,.36) !important;
+}
+.liquid-teaching > div:nth-child(2) button:not([class*="bg-indigo-600"]) {
+  color: #626782 !important;
+}
+.liquid-subscription > section,
+.liquid-teaching > section {
+  border: 1px solid rgba(255,255,255,.9) !important;
+  border-radius: 24px !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.90),rgba(247,248,255,.76)) !important;
+  box-shadow: 0 20px 48px -32px rgba(64,72,148,.30),inset 0 1px 0 rgba(255,255,255,.98) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
+}
+.liquid-subscription > section:first-of-type button {
+  min-height: 112px;
+  border-radius: 20px !important;
+  border-color: rgba(171,178,212,.44) !important;
+  background: rgba(255,255,255,.84) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98),0 12px 28px -23px rgba(78,83,160,.28);
+}
+.liquid-subscription > section:first-of-type button[class*="ring-2"] {
+  border-color: rgba(111,92,218,.62) !important;
+  background: linear-gradient(145deg,rgba(239,237,255,.95),rgba(232,242,255,.82)) !important;
+  box-shadow: 0 12px 28px -22px rgba(91,98,212,.42),inset 0 1px 0 #fff !important;
+}
+.liquid-subscription > section:first-of-type button .text-indigo-700 {
+  color: #594dc0 !important;
+}
+.liquid-subscription > section:nth-of-type(n+2) > div.rounded-2xl {
+  border-color: rgba(174,181,211,.38) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg,rgba(247,247,255,.94),rgba(238,246,255,.82)) !important;
+}
+.liquid-subscription input:not([type="checkbox"]):not([type="radio"]),
+.liquid-subscription textarea,
+.liquid-teaching input:not([type="checkbox"]):not([type="radio"]),
+.liquid-teaching textarea,
+.liquid-teaching select {
+  border: 1px solid rgba(171,178,212,.52) !important;
+  border-radius: 15px !important;
+  background: rgba(255,255,255,.88) !important;
+  color: #323451 !important;
+  box-shadow: inset 0 1px 2px rgba(41,50,105,.035);
+}
+.liquid-subscription input:focus,
+.liquid-subscription textarea:focus,
+.liquid-teaching input:focus,
+.liquid-teaching textarea:focus,
+.liquid-teaching select:focus {
+  border-color: rgba(99,105,229,.8) !important;
+  box-shadow: 0 0 0 3px rgba(102,111,232,.13) !important;
+}
+.liquid-subscription form button[type="submit"],
+.liquid-teaching form button[type="submit"] {
+  border: 1px solid rgba(255,255,255,.5) !important;
+  border-radius: 17px !important;
+  background: linear-gradient(105deg,#5367eb 0%,#8069ed 52%,#4eabe7 100%) !important;
+  box-shadow: 0 18px 34px -18px rgba(74,83,206,.52),inset 0 1px 0 rgba(255,255,255,.38) !important;
+}
+.liquid-teaching section .shadow-sm {
+  border-color: rgba(221,224,241,.9) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.88),rgba(247,248,255,.78)) !important;
+  box-shadow: 0 12px 28px -23px rgba(64,72,148,.32),inset 0 1px 0 #fff !important;
+}
+.liquid-subscription h3,
+.liquid-subscription h2,
+.liquid-teaching h3,
+.liquid-teaching h2 {
+  color: #252949;
+}
+.liquid-subscription .text-indigo-700,
+.liquid-teaching .text-indigo-700 {
+  color: #6654ca !important;
+}
+.liquid-subscription .text-indigo-600,
+.liquid-teaching .text-indigo-600 {
+  color: #6d5cda !important;
+}
+.liquid-subscription > div:first-child button,
+.liquid-teaching > div:first-child button {
+  border: 1px solid rgba(179,181,218,.38) !important;
+  background: rgba(255,255,255,.68) !important;
+  color: #5d5f86 !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+/* Admin console: same glass cards, soft lavender surfaces and AI Studio controls */
+.admin-console.admin-console {
+  background:
+    radial-gradient(ellipse at 10% 4%,rgba(107,133,255,.16),transparent 34%),
+    radial-gradient(ellipse at 90% 15%,rgba(185,137,255,.16),transparent 32%),
+    linear-gradient(130deg,#eef4ff 0%,#f8f5ff 52%,#eaf7ff 100%) !important;
+}
+.admin-console.admin-console > .pointer-events-none {
+  background:
+    radial-gradient(ellipse at 10% 6%,rgba(107,133,255,.14),transparent 34%),
+    radial-gradient(ellipse at 90% 16%,rgba(185,137,255,.14),transparent 32%),
+    linear-gradient(130deg,#eef4ff 0%,#f8f5ff 52%,#eaf7ff 100%) !important;
+}
+.admin-console.admin-console header {
+  border-color: rgba(255,255,255,.92) !important;
+  border-radius: 24px !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.91),rgba(245,247,255,.78)) !important;
+  box-shadow: 0 20px 48px -32px rgba(64,72,148,.30),inset 0 1px 0 rgba(255,255,255,.98) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+}
+.admin-console.admin-console .admin-panel-glass {
+  border-color: rgba(255,255,255,.88) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.88),rgba(247,248,255,.74)) !important;
+  box-shadow: 0 18px 42px -28px rgba(64,72,148,.30),inset 0 1px 0 rgba(255,255,255,.98) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
+}
+.admin-console.admin-console .admin-section-box {
+  padding: 16px !important;
+  border-radius: 24px !important;
+}
+.admin-console.admin-console .admin-stat-box {
+  padding: 15px !important;
+  border-radius: 22px !important;
+}
+.admin-console.admin-console .admin-nav {
+  border-color: rgba(255,255,255,.94) !important;
+  border-radius: 22px !important;
+  background: rgba(255,255,255,.84) !important;
+  box-shadow: 0 18px 42px -28px rgba(64,72,148,.30),inset 0 1px 0 #fff !important;
+}
+.admin-console.admin-console .admin-primary {
+  border: 1px solid rgba(255,255,255,.48) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(105deg,#5367eb 0%,#8069ed 52%,#4eabe7 100%) !important;
+  box-shadow: 0 15px 30px -17px rgba(74,83,206,.58),inset 0 1px 0 rgba(255,255,255,.38) !important;
+}
+.admin-console.admin-console .admin-quick-action {
+  border-color: rgba(255,255,255,.9) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.89),rgba(247,248,255,.76)) !important;
+  box-shadow: 0 12px 28px -23px rgba(64,72,148,.30),inset 0 1px 0 #fff !important;
+}
+.admin-console.admin-console input:not([type="checkbox"]):not([type="radio"]),
+.admin-console.admin-console textarea {
+  border-color: rgba(171,178,212,.52) !important;
+  border-radius: 15px !important;
+  background: rgba(255,255,255,.88) !important;
+}
+.admin-console.admin-console button,
+.admin-console.admin-console input,
+.admin-console.admin-console textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 640px) {
+  .liquid-subscription > div:first-child,
+  .liquid-teaching > div:first-child { border-radius: 24px !important; }
+  .liquid-subscription > section,
+  .liquid-teaching > section { border-radius: 22px !important; padding: 14px !important; }
+  .liquid-subscription > section:first-of-type button { min-height: 104px; padding: 12px !important; }
+  .liquid-teaching > div:nth-child(2) button { min-height: 54px; padding-left: 3px !important; padding-right: 3px !important; }
+  .admin-console.admin-console .admin-section-box { padding: 14px !important; }
+  .admin-console.admin-console .admin-stat-box { padding: 13px !important; }
+}
