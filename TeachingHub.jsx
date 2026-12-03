@@ -173,7 +173,7 @@ export default function TeachingHub({ supabase, user, onClose }) {
   ];
 
   return (
-    <div className="space-y-4 pb-8">
+    <div className="liquid-teaching space-y-4 pb-8">
       <div className="rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-[#3c4ab7] p-5 text-white shadow-xl">
         <div className="flex items-center justify-between gap-3">
           <div>
