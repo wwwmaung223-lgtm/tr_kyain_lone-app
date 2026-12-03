@@ -124,7 +124,7 @@ function cleanQuestions(raw, requestedCount) {
       options: type === 'mcq' ? options : [],
       correctOption: type === 'mcq' ? correctOption : null
     });
-    if (result.length >= requestedCount) break;
+    if (result.length >= 100) break;
   }
   return result;
 }
@@ -259,7 +259,8 @@ export async function onRequest({ request, env }) {
     }
     if (readingTeacherInstructions) settings.teacherInstructions = value;
   }
-  const requestedCount = Math.max(1, Math.min(30, Number(settings.count) || 10));
+  // Use the question count found on the uploaded worksheet; do not impose a UI count limit.
+  const requestedCount = 100;
   const imagePart = { inline_data: { mime_type: mimeType, data: base64Data } };
   const prompt = [
     'You are an expert worksheet OCR reader and school assessment transcriber.',
@@ -268,7 +269,7 @@ export async function onRequest({ request, env }) {
     '',
     'TEACHER SETTING:',
     'Grade: ' + (settings.grade || 'Infer from source'),
-    'Requested maximum questions: ' + requestedCount,
+    'Question count: transcribe every readable question in the uploaded worksheet. Do not use an arbitrary count limit.',
     'Teacher note: ' + String(settings.teacherInstructions || '').slice(0, 700),
     '',
     'STRICT SOURCE-MATCH RULES:',
@@ -276,8 +277,8 @@ export async function onRequest({ request, env }) {
     '2. Preserve each section question style. Fill-in-the-blank remains fill-in-the-blank; True/False remains True/False; MCQs remain MCQs; written questions remain written. NEVER convert everything into MCQs.',
     '3. Keep the meaning, names, vocabulary, facts, sentences and tested skills from the uploaded page. Do not replace them with unrelated questions.',
     '4. Recreate only questions that can be read. Put unclear parts in uncertainParts rather than guessing.',
-    '5. Include up to ' + requestedCount + ' readable questions in source order. Do not invent questions to reach this number; return fewer if the source contains fewer.',
-    '6. Fill-in-the-blank, short-answer and comprehension use type written. Source MCQs use type mcq and preserve source options. True/False uses type mcq with exactly two options True and False and a verified correctOption.',
+    '5. Include ALL readable questions in source order, across every visible section. Do not omit questions and do not invent questions to reach a count.',
+    '6. Fill-in-the-blank, short-answer and comprehension use type written. Source MCQs use type mcq and preserve source options. True/False uses type mcq with exactly two options True and False and a verified correctOption. Preserve section headings in question text when needed to retain section grouping.',
     '7. Do not add difficulty labels, bilingual translation, extra sections or new subject matter unless present in the worksheet or explicitly requested by the teacher.',
     '8. If an answer cannot be verified, use type written so the teacher can review it.',
     '',
