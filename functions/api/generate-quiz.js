@@ -238,19 +238,26 @@ export async function onRequest({ request, env }) {
   if (!ALLOWED.includes(mimeType)) return json({ success: false, error: 'JPEG, PNG, WebP သို့မဟုတ် PDF ဖိုင်သာ တင်နိုင်ပါတယ်။' }, 400);
 
   let settings = {};
+  let readingTeacherInstructions = false;
   for (const line of String(customInstruction).split('\n')) {
     const idx = line.indexOf(':');
     if (idx < 0) {
-      if (/^generate approximately/i.test(line.trim())) settings.count = parseInt(line.match(/[0-9]+/)?.[0] || '10', 10);
+      const continuation = line.trim();
+      if (readingTeacherInstructions && continuation) {
+        settings.teacherInstructions = [settings.teacherInstructions, continuation].filter(Boolean).join('\n');
+      } else if (/^generate approximately/i.test(continuation)) {
+        settings.count = parseInt(continuation.match(/[0-9]+/)?.[0] || '10', 10);
+      }
       continue;
     }
     const label = line.slice(0, idx).trim().toLowerCase();
     const value = line.slice(idx + 1).trim();
+    readingTeacherInstructions = label === 'teacher instructions';
     if (label === 'grade') settings.grade = value;
     if (label === 'question count' || label === 'number of questions') {
       settings.count = parseInt(value, 10);
     }
-    if (label === 'teacher instructions') settings.teacherInstructions = value;
+    if (readingTeacherInstructions) settings.teacherInstructions = value;
   }
   const requestedCount = Math.max(1, Math.min(30, Number(settings.count) || 10));
   const imagePart = { inline_data: { mime_type: mimeType, data: base64Data } };
