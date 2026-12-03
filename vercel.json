@@ -1,9 +1,13 @@
-
 {
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm install",
+  "functions": {
+    "api/generate-quiz.js": {
+      "maxDuration": 300
+    }
+  },
   "rewrites": [
     {
       "source": "/((?!api/).*)",
