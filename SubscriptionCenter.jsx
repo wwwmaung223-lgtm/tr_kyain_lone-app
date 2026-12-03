@@ -117,7 +117,7 @@ export default function SubscriptionCenter({ supabase, user, onClose }) {
   const isAdmin = admin;
   const visiblePayments = isAdmin ? payments : payments.filter(p => p.user_id === user.id);
 
-  return <div className="space-y-4 pb-8">
+  return <div className="liquid-subscription space-y-4 pb-8">
     <div className="rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 text-white p-5 shadow-xl">
       <div className="flex items-center justify-between gap-3">
         <div><p className="text-xs text-indigo-200 font-semibold">TEACHING PLATFORM</p><h2 className="text-2xl font-black mt-1">Plan & Subscription</h2></div>
