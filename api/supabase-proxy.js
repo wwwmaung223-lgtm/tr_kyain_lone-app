@@ -1,5 +1,7 @@
 // Vercel serverless proxy for Supabase Auth, PostgREST, Storage and Functions.
 // Keep this endpoint same-origin with the browser app; only allow supported Supabase API paths.
+export const config = { api: { bodyParser: false } };
+
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') {
     res.statusCode = 204;
@@ -12,15 +14,15 @@ export default async function handler(req, res) {
     return;
   }
 
-  const incoming = new URL(req.url || '/', `https://${req.headers.host || 'localhost'}`);
+  const incoming = new URL(req.url || '/', 'https://' + (req.headers.host || 'localhost'));
   const path = incoming.searchParams.get('path') || '';
-  const allowed = /^(auth\\/v1|rest\\/v1|storage\\/v1|functions\\/v1)(\\/|$)/;
+  const allowed = /^(auth\/v1|rest\/v1|storage\/v1|functions\/v1)(\/|$)/;
   if (!allowed.test(path) || path.includes('..') || path.startsWith('//')) {
     res.status(400).json({ error: 'Invalid Supabase API path' });
     return;
   }
 
-  const base = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://esoekjjwsbtuyjkrbnam.supabase.co').replace(/\\/$/, '');
+  const base = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://esoekjjwsbtuyjkrbnam.supabase.co').replace(/\/$/, '');
   const headers = new Headers();
   for (const [key, value] of Object.entries(req.headers || {})) {
     if (value == null || ['host', 'connection', 'content-length'].includes(key.toLowerCase())) continue;
