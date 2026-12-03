@@ -246,13 +246,13 @@ export async function onRequest({ request, env }) {
     }
     const label = line.slice(0, idx).trim().toLowerCase();
     const value = line.slice(idx + 1).trim();
-    if (label === 'subject') settings.subject = value;
     if (label === 'grade') settings.grade = value;
-    if (label === 'difficulty') settings.difficulty = value;
-    if (label === 'question type') settings.questionType = value;
-    if (label === 'language') settings.language = value;
+    if (label === 'question count' || label === 'number of questions') {
+      settings.count = parseInt(value, 10);
+    }
+    if (label === 'teacher instructions') settings.teacherInstructions = value;
   }
-  const requestedCount = 30;
+  const requestedCount = Math.max(1, Math.min(30, Number(settings.count) || 10));
   const imagePart = { inline_data: { mime_type: mimeType, data: base64Data } };
   const prompt = [
     'You are an expert worksheet OCR reader and school assessment transcriber.',
@@ -261,14 +261,14 @@ export async function onRequest({ request, env }) {
     '',
     'TEACHER SETTING:',
     'Grade: ' + (settings.grade || 'Infer from source'),
-    'Teacher note: ' + String(customInstruction).slice(0, 700),
+    'Requested maximum questions: ' + requestedCount,\n    'Teacher note: ' + String(settings.teacherInstructions || '').slice(0, 700),
     '',
     'STRICT SOURCE-MATCH RULES:',
     '1. Identify every visible section and preserve its original order (Fill in the blanks, True or False, Choose the correct answers, Answer the questions, etc.).',
     '2. Preserve each section question style. Fill-in-the-blank remains fill-in-the-blank; True/False remains True/False; MCQs remain MCQs; written questions remain written. NEVER convert everything into MCQs.',
     '3. Keep the meaning, names, vocabulary, facts, sentences and tested skills from the uploaded page. Do not replace them with unrelated questions.',
     '4. Recreate only questions that can be read. Put unclear parts in uncertainParts rather than guessing.',
-    '5. Include all readable questions in source order, up to 30. Do not force a fixed count; return fewer if fewer are readable.',
+    '5. Include up to ' + requestedCount + ' readable questions in source order. Do not invent questions to reach this number; return fewer if the source contains fewer.',
     '6. Fill-in-the-blank, short-answer and comprehension use type written. Source MCQs use type mcq and preserve source options. True/False uses type mcq with exactly two options True and False and a verified correctOption.',
     '7. Do not add difficulty labels, bilingual translation, extra sections or new subject matter unless present in the worksheet or explicitly requested by the teacher.',
     '8. If an answer cannot be verified, use type written so the teacher can review it.',
@@ -276,7 +276,7 @@ export async function onRequest({ request, env }) {
     'Return ONLY valid JSON with this schema:',
     '{"title":"short title based on source","description":"brief student instruction","sourceText":"faithful transcription of readable source content","uncertainParts":["unreadable parts"],"questions":[{"type":"mcq or written","text":"faithful question","marks":1,"options":["choice A","choice B"],"correctOption":0}]}',
     'Output JSON only. No markdown fences or commentary.'
-  ].join('\\n');
+  ].join('\n');
   // Multi-provider routing: OpenAI and Groq handle images; Gemini also handles PDFs.
   const imageOnly = mimeType !== 'application/pdf';
   const providers = [];
