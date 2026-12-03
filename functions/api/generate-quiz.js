@@ -252,36 +252,31 @@ export async function onRequest({ request, env }) {
     if (label === 'question type') settings.questionType = value;
     if (label === 'language') settings.language = value;
   }
-  const requestedCount = Math.max(1, Math.min(30, Number(settings.count) || 10));
+  const requestedCount = 30;
   const imagePart = { inline_data: { mime_type: mimeType, data: base64Data } };
-  const prompt = `You are a multimodal OCR specialist, experienced school teacher, assessment designer and answer-key verifier.
-First read the uploaded worksheet/photo/PDF page carefully. Internally transcribe the source in reading order, identify its topic, facts, examples, formulas, exercises and any printed answer choices. Then create a classroom-ready quiz grounded ONLY in that uploaded source.
-
-TEACHER SETTINGS:
-Subject: ${settings.subject || 'Infer from source'}
-Grade: ${settings.grade || 'Appropriate to source'}
-Difficulty: ${settings.difficulty || 'Balanced'}
-Question format: ${settings.questionType || 'Mixed questions'}
-Requested number: ${requestedCount}
-Language: ${settings.language || 'Preserve source language'}
-Additional instruction: ${String(customInstruction).slice(0, 700)}
-
-Return ONLY valid JSON using this schema:
-{"title":"short title","description":"student instruction","sourceText":"faithful concise transcription of the key source content","uncertainParts":["unreadable or ambiguous parts"],"questions":[{"type":"mcq or written","text":"complete question","marks":1,"options":["choice A","choice B","choice C","choice D"],"correctOption":0}]}
-
-QUALITY RULES:
-- Read the actual uploaded material, not the sample quiz or assumed subject. Preserve important terminology, formulas, units, names and facts.
-- Generate up to ${requestedCount} useful questions. If the source does not support that many, return fewer rather than inventing content.
-- If the source is an existing worksheet/question paper, preserve its tested skills and key wording. Do not silently change what is being tested.
-- If the source is lesson notes/textbook material, create new questions that test the key ideas actually present in it.
-- Use a balanced progression of recall, understanding and application appropriate to grade and difficulty.
-- MCQ choices must be plausible, distinct and supported by the topic. Use 3 or 4 choices; never add filler choices just to reach four.
-- correctOption is a zero-based index. Verify the answer against the source and your subject knowledge. If uncertain, make it a written question instead of guessing.
-- Use written questions for explanations, essays, calculations and questions that cannot be fairly assessed by one MCQ.
-- Avoid duplicate, vague, trick or ambiguous questions. Each question must be self-contained.
-- If Myanmar + English is selected, provide clear natural bilingual wording while preserving technical meaning.
-- Do not claim OCR certainty for blurry text. Put unclear sections in uncertainParts.
-- Output JSON only; no markdown fences or commentary.`;
+  const prompt = [
+    'You are an expert worksheet OCR reader and school assessment transcriber.',
+    '',
+    'TASK: Read the uploaded worksheet carefully and recreate its questions faithfully. The uploaded page is the source of truth. Do not invent a new quiz about the same general subject.',
+    '',
+    'TEACHER SETTING:',
+    'Grade: ' + (settings.grade || 'Infer from source'),
+    'Teacher note: ' + String(customInstruction).slice(0, 700),
+    '',
+    'STRICT SOURCE-MATCH RULES:',
+    '1. Identify every visible section and preserve its original order (Fill in the blanks, True or False, Choose the correct answers, Answer the questions, etc.).',
+    '2. Preserve each section question style. Fill-in-the-blank remains fill-in-the-blank; True/False remains True/False; MCQs remain MCQs; written questions remain written. NEVER convert everything into MCQs.',
+    '3. Keep the meaning, names, vocabulary, facts, sentences and tested skills from the uploaded page. Do not replace them with unrelated questions.',
+    '4. Recreate only questions that can be read. Put unclear parts in uncertainParts rather than guessing.',
+    '5. Include all readable questions in source order, up to 30. Do not force a fixed count; return fewer if fewer are readable.',
+    '6. Fill-in-the-blank, short-answer and comprehension use type written. Source MCQs use type mcq and preserve source options. True/False uses type mcq with exactly two options True and False and a verified correctOption.',
+    '7. Do not add difficulty labels, bilingual translation, extra sections or new subject matter unless present in the worksheet or explicitly requested by the teacher.',
+    '8. If an answer cannot be verified, use type written so the teacher can review it.',
+    '',
+    'Return ONLY valid JSON with this schema:',
+    '{"title":"short title based on source","description":"brief student instruction","sourceText":"faithful transcription of readable source content","uncertainParts":["unreadable parts"],"questions":[{"type":"mcq or written","text":"faithful question","marks":1,"options":["choice A","choice B"],"correctOption":0}]}',
+    'Output JSON only. No markdown fences or commentary.'
+  ].join('\\n');
   // Multi-provider routing: OpenAI and Groq handle images; Gemini also handles PDFs.
   const imageOnly = mimeType !== 'application/pdf';
   const providers = [];
