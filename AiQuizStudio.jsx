@@ -20,7 +20,7 @@ export default function AiQuizStudio({
     'Teacher instructions: ' + teacherNotes.trim(),
     'Follow the exact question formats and section order visible in the uploaded worksheet. Do not convert everything into MCQ.',
     'Recreate the source exercises faithfully. Do not add topics or facts that are not present in the uploaded material.'
-  ].join('\\n');
+  ].join('\n');
 
   const handleGenerate = () => {
     handleRunGeminiPhotoToQuiz(prompt);
@@ -65,7 +65,7 @@ export default function AiQuizStudio({
             <label className="sm:col-span-2"><span className={label}>Quiz title / ခေါင်းစဉ်</span><input className={field} value={quizTitle} onChange={e=>setQuizTitle(e.target.value)} placeholder="Chapter 3 — Photosynthesis"/></label>
             <label><span className={label}>Grade / အတန်း</span><select className={field} value={grade} onChange={e=>setGrade(e.target.value)}>{grades.map(x=><option key={x}>{x}</option>)}</select></label>
             <label><span className={label}>Time limit (minutes)</span><input className={field} type="number" min="0" max="300" value={timeLimitMinutes} onChange={e=>setTimeLimitMinutes(Math.max(0,Math.min(300,Number(e.target.value)||0)))}/></label>
-            <label><span className={label}>Number of questions / မေးခွန်းအရေအတွက်</span><input className={field} type="number" min="1" max="30" step="1" value={questionCount} onChange={e=>setQuestionCount(String(Math.max(1,Math.min(30,Number(e.target.value)||1)))}/></label>
+            <label><span className={label}>Number of questions / မေးခွန်းအရေအတွက်</span><input className={field} type="number" min="1" max="30" step="1" value={questionCount} onChange={e=>setQuestionCount(String(Math.max(1,Math.min(30,Number(e.target.value)||1))))}/></label>
             <label className="sm:col-span-2"><span className={label}>Teacher instructions / ဆရာမ၏ ညွှန်ကြားချက် (Optional)</span><textarea className={field + ' min-h-[84px] resize-y'} value={teacherNotes} onChange={e=>setTeacherNotes(e.target.value)} placeholder="Optional: add a note for the AI. It will still follow the uploaded worksheet."/></label>
           </div>
 
