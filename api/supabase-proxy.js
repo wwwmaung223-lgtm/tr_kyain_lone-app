@@ -1,5 +1,4 @@
 // Vercel serverless proxy for Supabase Auth, PostgREST, Storage and Functions.
-// Keep this endpoint same-origin with the browser app; only allow supported Supabase API paths.
 export const config = { api: { bodyParser: false } };
 
 export default async function handler(req, res) {
@@ -25,16 +24,18 @@ export default async function handler(req, res) {
   const base = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://esoekjjwsbtuyjkrbnam.supabase.co').replace(/\/$/, '');
   const headers = new Headers();
   for (const [key, value] of Object.entries(req.headers || {})) {
-    if (value == null || ['host', 'connection', 'content-length'].includes(key.toLowerCase())) continue;
+    if (value == null || ['host', 'connection', 'content-length', 'transfer-encoding'].includes(key.toLowerCase())) continue;
     headers.set(key, Array.isArray(value) ? value.join(', ') : value);
   }
 
   try {
     const init = { method: req.method, headers, redirect: 'manual' };
     if (!['GET', 'HEAD'].includes(req.method || '')) {
-      init.body = req;
-      init.duplex = 'half';
+      const chunks = [];
+      for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      init.body = Buffer.concat(chunks);
     }
+
     const upstream = await fetch(base + '/' + path, init);
     res.statusCode = upstream.status;
     upstream.headers.forEach((value, key) => {
@@ -47,9 +48,9 @@ export default async function handler(req, res) {
       res.end();
       return;
     }
-    const body = Buffer.from(await upstream.arrayBuffer());
-    res.end(body);
+    res.end(Buffer.from(await upstream.arrayBuffer()));
   } catch (error) {
+    console.error('Supabase proxy failure:', error);
     res.status(502).json({
       error: 'Supabase upstream request failed',
       detail: error?.message || 'Network error'
