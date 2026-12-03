@@ -39,7 +39,7 @@ export default async function handler(req, res) {
     const upstream = await fetch(base + '/' + path, init);
     res.statusCode = upstream.status;
     upstream.headers.forEach((value, key) => {
-      if (!['transfer-encoding', 'connection', 'content-length', 'access-control-allow-origin', 'access-control-allow-credentials'].includes(key.toLowerCase())) {
+      if (!['transfer-encoding', 'connection', 'content-length', 'content-encoding', 'access-control-allow-origin', 'access-control-allow-credentials'].includes(key.toLowerCase())) {
         res.setHeader(key, value);
       }
     });
