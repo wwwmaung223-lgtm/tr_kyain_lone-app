@@ -56,7 +56,20 @@ const supabaseSameOriginFetch = async (input, init) => {
   const path = target.pathname.slice(1) + target.search;
   const proxyUrl = new URL('/api/supabase-proxy', window.location.origin);
   proxyUrl.searchParams.set('path', path);
-  return fetch(new Request(proxyUrl.toString(), request));
+
+  // Build a fresh same-origin request explicitly. Passing a Request object as
+  // RequestInit can lose/lock the streaming body in some mobile browsers.
+  const method = request.method.toUpperCase();
+  const body = ['GET', 'HEAD'].includes(method) ? undefined : await request.arrayBuffer();
+  return fetch(proxyUrl.toString(), {
+    method,
+    headers: new Headers(request.headers),
+    body,
+    cache: 'no-store',
+    credentials: 'same-origin',
+    redirect: 'follow',
+    signal: request.signal
+  });
 };
 const supabase = hasSupabaseConfig ? createClient(supabaseUrl, supabasePublishableKey, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
