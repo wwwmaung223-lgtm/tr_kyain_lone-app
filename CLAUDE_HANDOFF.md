@@ -207,3 +207,47 @@ Use `.env.example` as a template. Never replace real production values with plac
 - Cloudflare Preview: https://4445b628.tr-kyain-lone.pages.dev
 - Stable feature alias: https://feature-dedicated-worksheet.tr-kyain-lone.pages.dev
 - Production branch: `main` (do not confuse with Preview).
+
+
+## 12. File-by-file purpose map
+
+| File | Purpose |
+|---|---|
+| `.env.example` | Placeholder environment-variable template; contains no production secret values. |
+| `App.jsx` | Main React application, primary shell and most application screens/state. |
+| `AdminPanel.jsx` | Admin review/management UI. |
+| `AiQuizStudio.jsx` | AI-assisted quiz creation and worksheet authoring UI. |
+| `SubscriptionCenter.jsx` | Subscription plan and KPay payment-request UI. |
+| `TeachingHub.jsx` | Teacher workspace for classes, lessons, question bank and homework records. |
+| `main.jsx` | React entry point, CSS import, service-worker registration and root render. |
+| `styles.css` | Tailwind directives, global typography, liquid-glass visual system, responsive and accessibility rules. |
+| `index.html` | HTML shell, Myanmar language metadata, Google Fonts, PWA manifest and app title. |
+| `package.json` | Dependencies and npm scripts. |
+| `vite.config.js` | React/Vite build setup and vendor chunk splitting. |
+| `tailwind.config.js` | Tailwind content/theme configuration. |
+| `postcss.config.js` | PostCSS/Tailwind processing configuration. |
+| `wrangler.toml` | Cloudflare Pages project name, build output and Workers AI binding. |
+| `vercel.json` | Vercel Vite build/output and SPA fallback rewrite. |
+| `api/generate-quiz.js` | Vercel same-origin proxy/bridge to the Cloudflare quiz endpoint. |
+| `functions/api/generate-quiz.js` | Cloudflare server-side quiz generation endpoint. |
+| `functions/api/worksheet-assistant.js` | Dedicated worksheet OCR/transformation AI endpoint; authenticates teacher and uses Workers AI/Gemini provider flow. |
+| `functions/api/supabase-proxy.js` | Cloudflare server-side Supabase proxy endpoint. |
+| `README.md` | Project overview, setup, environment variables, Supabase setup, deployment checklist and known limitations. |
+| `CLAUDE_HANDOFF.md` | This engineering handoff and integration inventory for Claude AI. |
+| `manifest.webmanifest` | Installable PWA metadata, display mode, theme, language and app icons. |
+| `sw.js` | Browser service worker for PWA/offline caching behavior. |
+| `icons/icon.svg` | Primary app icon. |
+| `icons/maskable.svg` | Maskable PWA icon. |
+| `google201c21ac1ff996cf.html` | Google site ownership verification file at repository root. |
+| `public/google201c21ac1ff996cf.html` | Public-folder copy of Google site ownership verification file. |
+| `supabase/migrations/20261121000000_quiz_assessment_backend.sql` | Initial quiz/assessment database objects and policies. |
+| `supabase/migrations/20261122000000_teaching_platform_foundation.sql` | Teacher workspace foundation: classes, students, lesson plans, question bank, homework and trial initialization. |
+| `supabase/migrations/20261122010000_kpay_review_workflow.sql` | Private KPay receipt bucket/policies and payment-review RPC. |
+| `supabase/migrations/20261122020000_admin_allowlist_hardening.sql` | Database-backed platform-admin allowlist and hardened admin policies/RPC. |
+| `supabase/migrations/20261122030000_subscription_access_enforcement.sql` | Subscription access function and restrictive quiz/submission access policies. |
+| `supabase/migrations/20261122053000_auto_trial_and_student_submission_access.sql` | Automatic trial/student submission access updates. |
+| `supabase/migrations/20261122074501_gate_class_students_subscription.sql` | Subscription gate for class roster access. |
+| `supabase/migrations/20261122074634_add_teaching_platform_foreign_key_indexes.sql` | Foreign-key indexes for teaching-platform records. |
+| `supabase/migrations/20261122074840_gate_homework_submissions_subscription.sql` | Subscription gate for homework-submission access. |
+| `supabase/migrations/20261122082701_grant_kpay_admin_rpcs.sql` | Grants authenticated access to the intended admin KPay review RPC. |
+
