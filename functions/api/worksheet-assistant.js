@@ -79,7 +79,7 @@ function makePrompt(instruction) {
     'Return only valid JSON using this exact shape:',
     '{"title":"short title","document":"complete transformed worksheet text","uncertainParts":[{"location":"section/question/page","text":"what could not be read"}],"operationSummary":"one short sentence describing the requested operation"}',
     'Do not wrap JSON in markdown fences.'
-  ].join('\\n');
+  ].join('\n');
 }
 
 async function callGemini(key, mimeType, base64Data, prompt) {
