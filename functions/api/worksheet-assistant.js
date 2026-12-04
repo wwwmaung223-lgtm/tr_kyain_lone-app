@@ -39,11 +39,11 @@ function parseModelJson(raw) {
     for (const char of candidate) {
       if (inString) {
         if (escaped) { output += char; escaped = false; }
-        else if (char === '\\\\') { output += char; escaped = true; }
+        else if (char === '\\') { output += char; escaped = true; }
         else if (char === '"') { output += char; inString = false; }
-        else if (char === '\\n') output += '\\\\n';
-        else if (char === '\\r') output += '\\\\r';
-        else if (char === '\\t') output += '\\\\t';
+        else if (char === '\n') output += '\\n';
+        else if (char === '\r') output += '\\r';
+        else if (char === '\t') output += '\\t';
         else output += char;
       } else {
         output += char;
