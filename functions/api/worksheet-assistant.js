@@ -90,7 +90,7 @@ async function callGemini(key, mimeType, base64Data, prompt) {
   const modelsData = await modelsResponse.json().catch(() => ({}));
   const candidates = (modelsData.models || [])
     .filter(model => /flash/i.test(model.name) && (model.supportedGenerationMethods || []).includes('generateContent') && !/(audio|embedding|imagen|veo|gemma)/i.test(model.name))
-    .map(model => model.name.replace(/^models\\//, ''));
+    .map(model => model.name.startsWith('models/') ? model.name.slice(7) : model.name);
   if (!candidates.length) throw new Error(modelsData.error?.message || 'Gemini Flash model မရနိုင်ပါ။');
   let lastError;
   for (const model of candidates.slice(0, 3)) {
